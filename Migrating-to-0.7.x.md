@@ -80,7 +80,7 @@ class SomeGenerator extends Generator {
     var libraryElement = library.element
     // Do library stuff
     generated.writeln(result);
-    for(var element in library.allElements.skip(1)) {
+    for(var element in library.allElements) {
       // Do non-library stuff
       generated.writeln(result);
     }
