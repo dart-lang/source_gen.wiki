@@ -2,15 +2,16 @@
 
 # When extending `GeneratorForAnnotation`
 
-The method signature has changed, and behavior is otherwise not impacted. Your `GeneratorForAnnotation` will behave as before - `generateForAnnotation` will continue to be called once per annotated element in the source library.
+The method signature has changed, but behavior is otherwise not impacted. Your `GeneratorForAnnotation` will behave as before – `generateForAnnotation` will continue to be called once per annotated element in the source library.
 
 ## Changes to make
 
-- Change the `annotation` argument to `generateForAnnotation` from an instance of the annotation to an instance of `ConstantReader`. Pull fields from the reader rather than 
+- Change the `annotation` argument to `generateForAnnotation` from an instance of the annotation to an instance of `ConstantReader`. Pull fields from the reader using the `read` method.
 
 For example:
 
 ```dart
+// Before
 class SomeGenerator extends GeneratorForAnnotation<SomeAnnotation> {
   @override
   Future<String> generateForAnnotation(
@@ -23,6 +24,7 @@ class SomeGenerator extends GeneratorForAnnotation<SomeAnnotation> {
 ```
 
 ```dart
+// After
 class SomeGenerator extends GeneratorForAnnotation<SomeAnnotation> {
   @override
   Future<String> generateForAnnotation(
@@ -38,7 +40,7 @@ class SomeGenerator extends GeneratorForAnnotation<SomeAnnotation> {
 
 These will most likely only impact tests.
 
-- The output will look a little different - blocks will no longer be commented with which which element causes a snippet of code to get generated
+- The output will look a little different - blocks will no longer be commented with the element causing a snippet of code to get generated
 - Exceptions thrown will cause no code to get generated at all rather than insert comments in the generated output with the error message
 - The `generate` method, if called manually in a test, should only be called for an entire library at a time.
 
@@ -49,11 +51,12 @@ The `generate` method is now called once per library rather than once per elemen
 ## Changes to make
 
 - Change the signature to take a `LibraryReader` as the first argument.
-- If required to visit every element within a library iterate over them with `LibraryReader.allElements`.
+- If required to visit every element within a library, iterate over them with `LibraryReader.allElements`.
 
 For example
 
 ```dart
+// Before
 class SomeGenerator extends Generator {
   @override
   Future<String> generate(Element element, BuildStep buildStep) {
@@ -69,6 +72,7 @@ class SomeGenerator extends Generator {
 ```
 
 ```dart
+// After
 class SomeGenerator extends Generator {
   @override
   Future<String> generate(LibraryReader library, BuildStep buildStep) {
@@ -87,7 +91,6 @@ class SomeGenerator extends Generator {
 
 ## Behavior Differences
 
-
 - The output will look a little different - blocks will no longer be commented with which which element causes a snippet of code to get generated unless you add the comment manually
 - Exceptions thrown will cause no code to get generated at all rather than insert comments in the generated output with the error message - if these comments are needed (usually for backwards compatibility in tests) catch exceptions manually to write these comments and be sure to `log.severe` so that the build can be marked as a failure overall
 - The `generate` method, if called manually in a test, should only be called for an entire library at a time.
@@ -95,5 +98,3 @@ class SomeGenerator extends Generator {
 # When using as a `Builder`
 
 Depending on whether the `isStandalone` argument was passed as `true`, construct either a `PartBuilder` (no `isStandalone` argument, or passing `false`) or a `LibraryBuilder` ('isStandalone: true`).
-
-
