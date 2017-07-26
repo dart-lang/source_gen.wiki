@@ -38,7 +38,9 @@ class SomeGenerator extends GeneratorForAnnotation<SomeAnnotation> {
 
 ## Behavior Differences
 
-These will most likely only impact tests.
+- `generateForAnnotatedElement` may get called for an `Element` before the previous call's `Future` has completed. In 0.6.0 the steps for each element were serialized, while in 0.7.0 they may run in parallel. This will only impact Generators which have some global state and a dependency on the order of the build which should be avoided.
+
+These will most likely only impact tests:
 
 - The output will look a little different - blocks will no longer be commented with the element causing a snippet of code to get generated
 - Exceptions thrown will cause no code to get generated at all rather than insert comments in the generated output with the error message
