@@ -93,7 +93,7 @@ class SomeGenerator extends Generator {
 
 ## Behavior Differences
 
-- The output will look a little different - blocks will no longer be commented with which which element causes a snippet of code to get generated unless you add the comment manually
+- The output will look a little different - blocks will no longer be commented with which element causes a snippet of code to get generated unless you add the comment manually
 - Exceptions thrown will cause no code to get generated at all rather than insert comments in the generated output with the error message - if these comments are needed (usually for backwards compatibility in tests) catch exceptions manually to write these comments and be sure to `log.severe` so that the build can be marked as a failure overall
 - The `generate` method, if called manually in a test, should only be called for an entire library at a time.
 
